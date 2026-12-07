@@ -12,6 +12,7 @@ export function Contact() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState(""); // honeypot, must stay empty
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<{
@@ -73,6 +74,7 @@ export function Contact() {
           name: name.trim(),
           email: email.trim(),
           message: message.trim(),
+          website,
         }),
       });
       const data = (await res.json()) as {
@@ -370,6 +372,21 @@ export function Contact() {
 
                     {step === 2 ? (
                       <div className="grid gap-4">
+                        {/* Honeypot: hidden from people and assistive tech, bots tend to fill it */}
+                        <div
+                          aria-hidden="true"
+                          style={{ position: "absolute", left: "-9999px", height: 0, overflow: "hidden" }}
+                        >
+                          <label htmlFor="contact-website">Leave this field empty</label>
+                          <input
+                            id="contact-website"
+                            type="text"
+                            tabIndex={-1}
+                            autoComplete="off"
+                            value={website}
+                            onChange={(e) => setWebsite(e.target.value)}
+                          />
+                        </div>
                         <p className="font-display text-[20px] font-extrabold">
                           Tell me about {topic.toLowerCase()}
                         </p>
