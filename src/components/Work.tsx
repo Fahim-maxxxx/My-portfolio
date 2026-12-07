@@ -175,6 +175,21 @@ export function Work({ repos }: { repos: RepoItem[] }) {
           </Reveal>
 
           <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+            {repos.length === 0 ? (
+              <div className="pressed rounded-[26px] p-8 text-center md:col-span-2 lg:col-span-3">
+                <p className="mb-4 text-[var(--mu)]">
+                  No public repositories to show right now.
+                </p>
+                <a
+                  href={profile.socials.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="neu-btn !px-6 !py-3 !text-[15px]"
+                >
+                  Browse GitHub profile
+                </a>
+              </div>
+            ) : null}
             {repos.map((repo, idx) => (
               <Reveal key={repo.name} delay={Math.min(idx * 0.05, 0.2)}>
                 <article className="raised card-lift flex h-full flex-col gap-4 p-7">

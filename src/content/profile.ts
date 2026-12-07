@@ -152,7 +152,7 @@ export const profile: ProfileData = {
       "data:image/jpeg;base64,/9j/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAbABQDASIAAhEBAxEB/8QAGgAAAwADAQAAAAAAAAAAAAAAAAQFAQIDBv/EACYQAAIBAwIFBQEAAAAAAAAAAAECAwAEESExBRITFCMGFTJBYVH/xAAXAQEAAwAAAAAAAAAAAAAAAAACAQME/8QAGhEAAgMBAQAAAAAAAAAAAAAAAAECESESE//aAAwDAQACEQMRAD8A42xEEjIxJz/aetrhe9GUwiDeoPul3JKH7SIADJb8rdpZJsPBKHPyYL9flZ/Ny1sSlTE/UcUsvGZnSN2U4wQKKrScQmRuXpnQfYoqxSilRNN6YubO5a38kfIm2AaRtlktZunbxoGY6nO9esvgDFrUmCGMSZCDOd6N5QuNF7p7vrnwqaKtSIvMNBtRR6Fyf//Z",
     heroAlt: "Portrait of Fahim Shariar seated in a tailored navy suit",
     aboutAlt: "Close portrait of Fahim Shariar",
-    avatarAlt: "Fahim Shariar",
+    avatarAlt: "", // decorative: the adjacent link text already says the name
   },
   hero: {
     lines: ["I build AI that", "helps people", "be understood."],

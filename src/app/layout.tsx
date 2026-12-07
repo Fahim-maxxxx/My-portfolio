@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Analytics } from "@vercel/analytics/next";
 import { profile } from "@/content/profile";
 import { getSiteUrl } from "@/lib/site";
 import "@/styles/globals.css";
@@ -114,6 +115,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         {children}
+        <Analytics />
       </body>
     </html>
   );
