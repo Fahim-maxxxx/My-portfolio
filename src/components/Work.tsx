@@ -174,9 +174,9 @@ export function Work({ repos }: { repos: RepoItem[] }) {
             <h3 className="mb-6 text-[24px]">From GitHub</h3>
           </Reveal>
 
-          <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
             {repos.length === 0 ? (
-              <div className="pressed rounded-[26px] p-8 text-center md:col-span-2 lg:col-span-3">
+              <div className="pressed rounded-[26px] p-8 text-center md:col-span-2 lg:col-span-4">
                 <p className="mb-4 text-[var(--mu)]">
                   No public repositories to show right now.
                 </p>
@@ -192,7 +192,7 @@ export function Work({ repos }: { repos: RepoItem[] }) {
             ) : null}
             {repos.map((repo, idx) => (
               <Reveal key={repo.name} delay={Math.min(idx * 0.05, 0.2)} className="h-full">
-                <article className="raised card-lift flex h-full flex-col gap-4 p-7">
+                <article className="raised card-lift flex h-full flex-col gap-4 p-6">
                   <div className="flex items-start justify-between gap-3">
                     <div className="pressed grid h-12 w-12 shrink-0 place-items-center rounded-[18px] text-[var(--acT)]">
                       <FolderGit2
