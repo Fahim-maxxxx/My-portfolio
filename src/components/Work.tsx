@@ -123,7 +123,7 @@ export function Work({ repos }: { repos: RepoItem[] }) {
           {profile.secondaryHighlights.map((item, idx) => {
             const Icon = HIGHLIGHT_ICONS[item.icon];
             return (
-              <Reveal key={item.title} delay={idx * 0.06}>
+              <Reveal key={item.title} delay={idx * 0.06} className="h-full">
                 <article className="raised card-lift flex h-full flex-col gap-4 p-7 sm:p-8">
                   <div className="pressed grid h-16 w-16 place-items-center rounded-[22px] text-[var(--acT)]">
                     <Icon size={28} strokeWidth={1.5} aria-hidden="true" />
@@ -191,7 +191,7 @@ export function Work({ repos }: { repos: RepoItem[] }) {
               </div>
             ) : null}
             {repos.map((repo, idx) => (
-              <Reveal key={repo.name} delay={Math.min(idx * 0.05, 0.2)}>
+              <Reveal key={repo.name} delay={Math.min(idx * 0.05, 0.2)} className="h-full">
                 <article className="raised card-lift flex h-full flex-col gap-4 p-7">
                   <div className="flex items-start justify-between gap-3">
                     <div className="pressed grid h-12 w-12 shrink-0 place-items-center rounded-[18px] text-[var(--acT)]">

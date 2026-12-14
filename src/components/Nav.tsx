@@ -35,15 +35,15 @@ export function Nav() {
         });
         setClockText(
           visitorTime === fahimTime
-            ? `Available · ${fahimTime}`
-            : `You ${visitorTime} · Fahim ${fahimTime}`
+            ? `Available now, ${fahimTime}`
+            : `You ${visitorTime}, Fahim ${fahimTime}`
         );
       } catch {
         const fallback = new Date().toLocaleTimeString([], {
           hour: "numeric",
           minute: "2-digit",
         });
-        setClockText(`Available · ${fallback}`);
+        setClockText(`Available now, ${fallback}`);
       }
     };
 

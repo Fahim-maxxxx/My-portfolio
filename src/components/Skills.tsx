@@ -140,7 +140,7 @@ export function Skills() {
             onPointerLeave={endDrag}
             tabIndex={0}
             aria-label="Skill chapters horizontal rail"
-            className="no-scrollbar flex snap-x snap-mandatory gap-7 overflow-x-auto px-1 pt-2 pb-8 cursor-grab active:cursor-grabbing"
+            className="no-scrollbar -mx-6 flex snap-x snap-mandatory gap-7 overflow-x-auto px-6 pt-6 pb-9 cursor-grab active:cursor-grabbing"
           >
             {chapters.map((chapter) => {
               const Icon = CHAPTER_ICONS[chapter.id];

@@ -98,7 +98,7 @@ export function Journey() {
                   }}
                   data-journey-idx={idx}
                   onClick={() => setActiveIndex(idx)}
-                  className={`raised relative cursor-pointer transition-all duration-500 ${
+                  className={`raised relative origin-left cursor-pointer transition-all duration-500 ${
                     isActive
                       ? "p-7 sm:p-8 opacity-100"
                       : isEarlier
@@ -112,7 +112,7 @@ export function Journey() {
                   {/* Brass timeline marker */}
                   <span
                     aria-hidden="true"
-                    className="absolute -left-[39px] top-7 h-[18px] w-[18px] rounded-full transition-transform duration-300 sm:-left-[43px]"
+                    className="absolute -left-[38px] top-7 h-[18px] w-[18px] rounded-full transition-transform duration-300 sm:-left-[42px]"
                     style={{
                       background: isActive
                         ? "linear-gradient(135deg, var(--g1), var(--g2))"

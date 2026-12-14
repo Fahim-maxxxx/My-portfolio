@@ -99,12 +99,7 @@ export function About({ totalPublicRepos }: { totalPublicRepos: number }) {
                     sizes="(max-width: 900px) 88vw, 400px"
                     placeholder="blur"
                     blurDataURL={profile.portrait.blurDataURL}
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[2.42]"
-                    style={{
-                      objectPosition: "57% 20%",
-                      transform: "scale(2.3)",
-                      transformOrigin: "57% 20%",
-                    }}
+                    className="about-portrait-img object-cover"
                   />
                 </motion.div>
               </div>

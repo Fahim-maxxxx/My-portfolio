@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
-import { Award, Sparkles } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { Sparkles } from "lucide-react";
 import { profile } from "@/content/profile";
 
 export function Hero() {
@@ -15,7 +15,6 @@ export function Hero() {
   const archRef = useRef<HTMLDivElement | null>(null);
   const badge1Ref = useRef<HTMLDivElement | null>(null);
   const badge2Ref = useRef<HTMLDivElement | null>(null);
-  const badge3Ref = useRef<HTMLDivElement | null>(null);
 
   const finishIntro = useCallback(() => {
     setShowIntro(false);
@@ -89,20 +88,16 @@ export function Hero() {
     if (badge2Ref.current) {
       badge2Ref.current.style.transform = `translate3d(${(x * 22).toFixed(1)}px, ${(y * 20).toFixed(1)}px, 0)`;
     }
-    if (badge3Ref.current) {
-      badge3Ref.current.style.transform = `translate3d(${(x * 16).toFixed(1)}px, ${(y * -18).toFixed(1)}px, 0)`;
-    }
   };
 
   const handlePointerLeave = () => {
     if (archRef.current) archRef.current.style.transform = "";
     if (badge1Ref.current) badge1Ref.current.style.transform = "";
     if (badge2Ref.current) badge2Ref.current.style.transform = "";
-    if (badge3Ref.current) badge3Ref.current.style.transform = "";
   };
 
   return (
-    <LayoutGroup>
+    <>
       <AnimatePresence>
         {showIntro ? (
           <motion.div
@@ -117,8 +112,7 @@ export function Hero() {
           >
             <div className="flex flex-col items-center text-center">
               <div className="flex items-center gap-6">
-                <motion.div
-                  layoutId="hero-arch-frame"
+                <div
                   className="relative h-[168px] w-[128px] p-2.5"
                   style={{
                     borderRadius: "999px 999px 22px 22px",
@@ -160,7 +154,7 @@ export function Hero() {
                       style={{ objectPosition: "50% 18%" }}
                     />
                   </div>
-                </motion.div>
+                </div>
 
                 <div className="text-left">
                   <span className="font-display block text-[44px] leading-none font-extrabold text-[var(--acT)] tabular-nums">
@@ -240,10 +234,9 @@ export function Hero() {
             className="order-[-1] relative mx-auto grid w-full max-w-[460px] place-items-center lg:order-none"
             style={{ perspective: "1000px" }}
           >
-            <motion.div
+            <div
               ref={archRef}
-              layoutId="hero-arch-frame"
-              className="w-[min(430px,86vw)] p-4 transition-transform duration-200 ease-out"
+              className="w-[min(430px,84vw)] p-4 transition-transform duration-200 ease-out"
               style={{
                 aspectRatio: "4 / 5.3",
                 borderRadius: "999px 999px 44px 44px",
@@ -260,19 +253,19 @@ export function Hero() {
                   alt={profile.portrait.heroAlt}
                   fill
                   priority
-                  sizes="(max-width: 768px) 86vw, 430px"
+                  sizes="(max-width: 768px) 84vw, 430px"
                   placeholder="blur"
                   blurDataURL={profile.portrait.blurDataURL}
                   className="object-cover"
                   style={{ objectPosition: "50% 18%" }}
                 />
               </div>
-            </motion.div>
+            </div>
 
             {/* Floating Badge 1: Transify Care */}
             <div
               ref={badge1Ref}
-              className="hero-badge-1 raised-s absolute bottom-[11%] left-0 flex items-start gap-2.5 rounded-[22px] px-4 py-3 text-[13px] leading-snug transition-transform duration-200 ease-out sm:-left-3 sm:px-5 sm:py-3.5 sm:text-[14px]"
+              className="hero-badge-1 raised-s absolute bottom-[10%] left-0 flex items-start gap-2.5 rounded-[22px] px-4 py-3 text-[13px] leading-snug transition-transform duration-200 ease-out sm:-left-4 sm:bottom-[14%] sm:px-5 sm:py-3.5 sm:text-[14px]"
             >
               <Sparkles
                 size={18}
@@ -290,31 +283,10 @@ export function Hero() {
               </div>
             </div>
 
-            {/* Floating Badge 2: AI Builders Congress entry */}
-            <div
-              ref={badge3Ref}
-              className="hero-badge-3 raised-s absolute right-0 bottom-[30%] flex items-start gap-2 rounded-[20px] px-3.5 py-2.5 text-[12px] leading-snug transition-transform duration-200 ease-out sm:-right-4 sm:bottom-[26%] sm:gap-2.5 sm:rounded-[22px] sm:px-4 sm:py-3 sm:text-[13px]"
-            >
-              <Award
-                size={17}
-                strokeWidth={1.5}
-                aria-hidden="true"
-                className="mt-0.5 shrink-0 text-[var(--acT)]"
-              />
-              <div>
-                <strong className="font-display block text-[14px] font-extrabold text-[var(--tx)] sm:text-[15px]">
-                  {profile.hero.badges.congressTitle}
-                </strong>
-                <span className="text-[var(--mu)]">
-                  {profile.hero.badges.congressSubtitle}
-                </span>
-              </div>
-            </div>
-
-            {/* Availability Badge */}
+            {/* Floating Badge 2: Availability */}
             <div
               ref={badge2Ref}
-              className="hero-badge-2 raised-s absolute top-[14%] right-0 flex items-center gap-2.5 rounded-full px-4 py-2.5 text-[13px] font-medium transition-transform duration-200 ease-out sm:-right-3 sm:px-5 sm:py-3 sm:text-[14px]"
+              className="hero-badge-2 raised-s absolute top-[12%] right-0 flex items-center gap-2.5 rounded-full px-4 py-2.5 text-[13px] font-medium transition-transform duration-200 ease-out sm:-right-3 sm:top-[16%] sm:px-5 sm:py-3 sm:text-[14px]"
             >
               <span
                 aria-hidden="true"
@@ -330,6 +302,6 @@ export function Hero() {
           </div>
         </div>
       </section>
-    </LayoutGroup>
+    </>
   );
 }

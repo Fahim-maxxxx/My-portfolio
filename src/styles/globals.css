@@ -381,8 +381,23 @@ body.intro-active .hero-badge-3 {
   opacity: 0.88;
 }
 
+/* About portrait zoom (CSS class so hover works without inline transform override) */
+.about-portrait-img {
+  object-position: 57% 20%;
+  transform: scale(2.3);
+  transform-origin: 57% 20%;
+  transition: transform 0.7s var(--ease-entrance);
+}
+
+.group:hover .about-portrait-img {
+  transform: scale(2.44);
+}
+
 /* Reduced motion compliance: remove transforms/looping motion, show content immediately */
 @media (prefers-reduced-motion: reduce) {
+  .group:hover .about-portrait-img {
+    transform: scale(2.3) !important;
+  }
   html {
     scroll-behavior: auto;
   }
