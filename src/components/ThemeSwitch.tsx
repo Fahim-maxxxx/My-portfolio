@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Moon, Sun } from "lucide-react";
 
 export function ThemeSwitch() {
   const [isDark, setIsDark] = useState(false);
@@ -41,7 +42,21 @@ export function ThemeSwitch() {
       onClick={toggleTheme}
       role="switch"
       aria-checked={isDark}
-      aria-label="Switch between light and dark theme"
-    />
+      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+    >
+      <Sun
+        size={13}
+        strokeWidth={1.75}
+        aria-hidden="true"
+        className="theme-switch-icon theme-switch-sun"
+      />
+      <Moon
+        size={13}
+        strokeWidth={1.75}
+        aria-hidden="true"
+        className="theme-switch-icon theme-switch-moon"
+      />
+    </button>
   );
 }
